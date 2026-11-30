@@ -12,11 +12,11 @@ If this page disagrees with Canvas, Canvas wins.
 | Friday, September 11, 2026 | [](../notebooks/assignments/Pyomo2.ipynb) |
 | Friday, September 18, 2026 | [](../notebooks/assignments/Pyomo3.ipynb) |
 | Monday, September 21, 2026 | [Pyomo Project proposal](./project1.md#proposal-due-monday-september-21-2026), posted in the Canvas Discussion |
-| Monday, September 28, 2026 | [](../notebooks/assignments/Pyomo4.ipynb) |
+| Wednesday, September 23, 2026 | [](../notebooks/assignments/Pyomo4.ipynb) |
 | Friday, October 16, 2026 | [](../org/project1.md) |
-| Friday, October 23, 2026 | [](../notebooks/assignments/Algorithms1.ipynb) |
-| Friday, October 30, 2026 | [](../notebooks/assignments/Algorithms2.ipynb) |
-| Friday, November 13, 2026 | [](../notebooks/assignments/Algorithms3.ipynb) |
+| Tuesday, October 27, 2026 | [](../notebooks/assignments/Algorithms1.ipynb) |
+| Monday, November 2, 2026 | [](../notebooks/assignments/Algorithms2.ipynb) |
+| Monday, November 16, 2026 | [](../notebooks/assignments/Algorithms3.ipynb) |
 | Wednesday, December 2, 2026 | [](../notebooks/assignments/Algorithms4.ipynb) |
 | Wednesday, December 9, 2026 | [](../notebooks/assignments/Algorithms5.ipynb) |
 | Tuesday, December 15, 2026 | [](../notebooks/assignments/Algorithms6.ipynb) |

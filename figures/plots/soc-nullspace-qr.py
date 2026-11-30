@@ -14,5 +14,5 @@ def make_figure():
     ax.set(xlabel='$x_1$',ylabel='$x_2$',zlabel='$x_3$');ax.view_init(23,35);ax.set_box_aspect([1,1,1]);fig.tight_layout();
     ax.text2D(.03,1.10,r'Solid plane: $x_1+x_2=0$',fontsize=11,transform=ax.transAxes)
     ax.text2D(.03,1.02,r'Dashed plane: $x_2+x_3=0$',fontsize=11,transform=ax.transAxes)
-    ax.text2D(.76,1.10,r'$\ker\mathbf{A}$',fontsize=13,transform=ax.transAxes)
+    ax.text2D(.03,.94,r'Black line: $\ker\mathbf{A}=\mathrm{span}\,\mathbf{Z}$, $\mathbf{Z}=\mathbf{Q}_N$',fontsize=11,transform=ax.transAxes)
     return fig

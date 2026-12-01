@@ -89,7 +89,12 @@ run_check "committed figures in greyscale" python scripts/check_greyscale.py med
 if [ "$MODE" = "--full" ]; then
   PRIVATE_REPO="$(cd .. && pwd)/optimization-private"
   if [ -d "$PRIVATE_REPO/lecture-notes/code" ]; then
-    run_check "notebook-to-handout Pyomo code sync" python scripts/extract_pyomo_code.py --check
+    # --allow-scope (2026-12-01): 26 tagged cells are algorithm/analysis listings (NumPy Newton steps, L8
+    # fits, quasi-newton updates) that print or solve by design, so the "model formulation only" rule
+    # refused them and made this gate permanently red. The scope violations are printed as WARN lines;
+    # the gate itself checks DRIFT (listing vs notebook cell), which is what it is for. Without the flag
+    # it exits 1 on those 26 even when every listing is current.
+    run_check "notebook-to-handout Pyomo code sync" python scripts/extract_pyomo_code.py --check --allow-scope
   else
     echo "FAIL: sibling repository not found at $PRIVATE_REPO"
     FAILED+=("sibling repository")

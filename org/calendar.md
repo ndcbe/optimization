@@ -12,11 +12,11 @@ If this page disagrees with Canvas, Canvas wins.
 | Friday, September 11, 2026 | [](../notebooks/assignments/Pyomo2.ipynb) |
 | Friday, September 18, 2026 | [](../notebooks/assignments/Pyomo3.ipynb) |
 | Monday, September 21, 2026 | [Pyomo Project proposal](./project1.md#proposal-due-monday-september-21-2026), posted in the Canvas Discussion |
-| Monday, September 28, 2026 | [](../notebooks/assignments/Pyomo4.ipynb) |
+| Wednesday, September 23, 2026 | [](../notebooks/assignments/Pyomo4.ipynb) |
 | Friday, October 16, 2026 | [](../org/project1.md) |
-| Friday, October 23, 2026 | [](../notebooks/assignments/Algorithms1.ipynb) |
-| Friday, October 30, 2026 | [](../notebooks/assignments/Algorithms2.ipynb) |
-| Friday, November 13, 2026 | [](../notebooks/assignments/Algorithms3.ipynb) |
+| Tuesday, October 27, 2026 | [](../notebooks/assignments/Algorithms1.ipynb) |
+| Monday, November 2, 2026 | [](../notebooks/assignments/Algorithms2.ipynb) |
+| Monday, November 16, 2026 | [](../notebooks/assignments/Algorithms3.ipynb) |
 | Wednesday, December 2, 2026 | [](../notebooks/assignments/Algorithms4.ipynb) |
 | Wednesday, December 9, 2026 | [](../notebooks/assignments/Algorithms5.ipynb) |
 | Tuesday, December 15, 2026 | [](../notebooks/assignments/Algorithms6.ipynb) |
@@ -100,18 +100,16 @@ Mondays and Wednesdays, 12:30 -- 1:45 pm, 184 Nieuwland Science Hall.
 | Monday, November 30, 2026 | 21. Second Order Conditions and Equality Constrained NLPs | [](../notebooks/7/Second-Order.ipynb) |
 |  |  | [](../notebooks/7/Interior-Point1.ipynb) |
 |  |  | [](../notebooks/7/Interior-Point2.ipynb) |
-| **Recorded** | 22. Globalization for Constrained Optimization (required) | [](../notebooks/7/Constrained-Globalization.ipynb) |
+| Wednesday, December 2, 2026 | 22. Inside Ipopt: Barrier and Interior Point Methods | [](../notebooks/7/Barrier-Methods.ipynb) |
+|  |  | [](../notebooks/7/Constrained-Globalization.ipynb) |
 | **Recorded** | 23. Sequential Quadratic Programming (optional) | [](../notebooks/7/SQP.ipynb) |
-| Wednesday, December 2, 2026 | 24. Barrier and Interior Point Methods | [](../notebooks/7/Barrier-Methods.ipynb) |
-| Monday, December 7, 2026 | 25. Integer Programming Algorithms | [](../notebooks/8/MILP.ipynb) |
+| Monday, December 7, 2026 | 24. Integer Programming Algorithms | [](../notebooks/8/MILP.ipynb) |
 |  |  | [](../notebooks/8/MINLP-Algorithms.ipynb) |
-| **Recorded** | 26. Deterministic Global Optimization (optional) | [](../notebooks/8/Global-Opt.ipynb) |
+| **Recorded** | 25. Deterministic Global Optimization (optional) | [](../notebooks/8/Global-Opt.ipynb) |
 |  |  | [](../notebooks/8/Deterministic_Global_Optimization.ipynb) |
-| Wednesday, December 9, 2026 | 27. Optimization for Decision Support | [](../notebooks/8/Optimization-in-Context.ipynb) |
+| Wednesday, December 9, 2026 | 26. Optimization for Decision Support | [](../notebooks/8/Optimization-in-Context.ipynb) |
 | Tuesday, December 15, 2026 | **FINAL EXAM (in person), 7:30--9:30 pm** | |
 
 ### Recorded lectures
 
-Recorded lectures are posted on Canvas. Lecture 22 is required: **watch it before Wednesday, December 2**.
-Lecture 24 and Algorithms 5 build on its merit function and filter, and it is on the final exam.
-Lectures 23 and 26 are optional and **not on the final exam**.
+Recorded lectures are posted on Canvas. Lectures 23 and 25 are optional and **not on the final exam**. Lecture 22 is taught in class.

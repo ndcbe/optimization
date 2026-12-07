@@ -27,6 +27,7 @@ What the drawing encodes, all of it colour-free so it survives a mono printer:
   (branched);
 * the node's LP value is written beside it, or "infeas.";
 * the double ring marks the optimum, node 9.
+* dashed circles and edges show the parts of the full tree skipped by fathoming.
 
 No solver: the relaxations are small LPs and `scipy.optimize.linprog` (HiGHS
 via scipy, no separate binary) solves them. The tree is built by the SAME
@@ -54,8 +55,10 @@ def solve_node(fixed):
         v = fixed.get(j)
         bounds.append((v, v) if v is not None else (0.0, 1.0))
     r = linprog(C, A_ub=A_UB, b_ub=B_UB, bounds=bounds, method="highs")
-    if not r.success:
+    if r.status == 2:
         return {"status": "infeasible", "z": None, "y": None, "x": None}
+    if not r.success:
+        raise RuntimeError(f"MIPEX relaxation unresolved for {fixed}: {r.message}")
     return {"status": "optimal", "z": float(r.fun),
             "y": np.asarray(r.x[1:]), "x": float(r.x[0])}
 
@@ -119,18 +122,42 @@ def _layout(edges):
 def make_figure():
     nodes, edges, incumbent = branch_and_bound()
     table = {n["node"]: n for n in nodes}
+    _, depth, _ = _layout(edges)
+    parents = {parent for parent, _, _ in edges}
+    next_id = len(nodes) + 1
+    # Complete each fathomed subtree through the third binary decision.
+    for node in nodes:
+        node_id = node["node"]
+        if node_id in parents:
+            continue
+        frontier = [node_id]
+        for _ in range(depth[node_id], len(C) - 1):
+            children = []
+            for parent in frontier:
+                for child in (next_id, next_id + 1):
+                    edges.append((parent, child, ""))
+                    children.append(child)
+                next_id += 2
+            frontier = children
     pos, depth, x_of = _layout(edges)
 
     fig, ax = plt.subplots(figsize=(8.6, 4.6))
 
     for parent, child, label in edges:
         (x0, y0), (x1, y1) = pos[parent], pos[child]
+        if child not in table:
+            ax.plot([x0, x1], [y0, y1], color="0.55", lw=1.25, ls="--", zorder=1)
+            continue
         ax.plot([x0, x1], [y0, y1], color="0.45", lw=1.5, ls="-", zorder=1)
         ax.annotate(label, xy=(x0 + 0.62 * (x1 - x0), y0 + 0.62 * (y1 - y0)),
                     ha="center", va="center", fontsize=11, zorder=2,
                     bbox=dict(boxstyle="round,pad=0.12", fc="white", ec="none"))
 
     for node_id, (x, y) in pos.items():
+        if node_id not in table:
+            ax.scatter(x, y, s=16**2, facecolors="white", edgecolors="0.45",
+                       linestyles="--", linewidths=1.3, zorder=3)
+            continue
         rec = table[node_id]
         filled = rec["case"] == 2
         if node_id == incumbent["node"]:                      # the optimum
@@ -142,16 +169,21 @@ def make_figure():
                     fontsize=13, zorder=4,
                     color="white" if filled else "black")
         text = "infeas." if rec["z_LP"] is None else f"$z={rec['z_LP']:g}$"
-        ax.annotate(text, xy=(x + 0.22, y), ha="left", va="center",
-                    fontsize=12, zorder=4)
+        if depth[node_id] == len(C) - 1:
+            ax.annotate(text, xy=(x, y), xytext=(0, -18), textcoords="offset points",
+                        ha="center", va="top", fontsize=12, zorder=4)
+        else:
+            ax.annotate(text, xy=(x + 0.26, y), ha="left", va="center",
+                        fontsize=12, zorder=4)
 
-    ax.annotate("filled $=$ integral relaxation (case 2)\n"
-                "double ring $=$ optimum, $z^{*}=8$",
+    ax.annotate("filled $=$ integral relaxation\n"
+                "double ring $=$ optimum, $z^{*}=8$\n"
+                "dashed $=$ LP skipped",
                 xy=(0.015, 0.97), xycoords="axes fraction", fontsize=11,
                 ha="left", va="top")
 
     ax.set_xlim(min(x_of.values()) - 0.6, max(x_of.values()) + 1.0)
-    ax.set_ylim(-max(depth.values()) - 0.5, 0.5)
+    ax.set_ylim(-max(depth.values()) - 0.6, 0.5)
     ax.axis("off")
     fig.tight_layout()
     return fig

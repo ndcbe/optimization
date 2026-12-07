@@ -39,12 +39,12 @@ def bound_inclusion():
 
 
 def fathom_proof():
-    """Show the distinct logical reasons for closing a node when seeking one optimum."""
+    """Show when a node can be fathomed while seeking one optimum."""
     fig, ax = plt.subplots(figsize=(7.6, 2.65))
     ax.axis('off')
-    cases = [('certified infeasible', 'descendants add\nrestrictions; no\nfeasible point returns', 'close node'),
-             (r'certified $\ell_j\geq U$', 'every descendant\ncost is at least\nthe incumbent value', 'close node'),
-             ('optimal relaxation\npoint is integer', 'original feasibility\nand cost attain\nthe node lower bound', 'update U; close node')]
+    cases = [('certified infeasible', 'descendants add\nrestrictions and are\nalso infeasible', 'fathom node'),
+             (r'certified $\ell_j\geq U$', 'every descendant\ncost is at least\nthe incumbent value', 'fathom node'),
+             ('relaxation optimum\nis original-feasible', 'a feasible point attains\nthe node lower bound', r'keep best $U$ and fathom')]
     for i, (condition, reason, action) in enumerate(cases):
         left = .015 + i/3
         ax.add_patch(Rectangle((left, .13), .305, .78, facecolor='#E9F2F7', edgecolor='black'))
